@@ -781,12 +781,18 @@ export const contact = {
 /* Footer                                                              */
 /* ------------------------------------------------------------------ */
 
+// "© 2026" in the first year, "© 2026–<current year>" after that. Evaluated at build time.
+const firstYear = 2026;
+const currentYear = new Date().getFullYear();
+const copyrightYears = currentYear > firstYear ? `${firstYear}–${currentYear}` : `${firstYear}`;
+
 export const footer = {
-  copyright: "© 2026 Avied Bachmid · Built with ❤️ by Avied",
-  updated: "Last updated Dec 2026",
+  copyright: `© ${copyrightYears} Avied Bachmid`,
+  updated: `Last updated ${process.env.LAST_UPDATED}`, // set in next.config.ts
   links: [
     { label: "GitHub", href: "https://github.com/aviedb" },
     { label: "LinkedIn", href: "https://linkedin.com/in/aviedb" },
-    { label: "Email", href: "/#contact" },
+    { label: "Email", href: "mailto:hello@avied-tias.love" },
+    { label: "Source (MIT)", href: "https://github.com/aviedb/portfolio-2027" },
   ] satisfies Link[],
 };

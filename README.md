@@ -83,3 +83,16 @@ src/
 public/         images, project screenshots, CV
 scripts/        helper scripts
 ```
+
+## License
+
+The code is released under the [MIT License](LICENSE). You're welcome to fork it and build your own site from it.
+
+The personal content is **not** covered by that license and remains © Muhammad Avied Bachmid, all rights reserved. That includes:
+
+- my CV (`public/cv.pdf` and `src/content/cv.ts`)
+- photos, project screenshots and other images in `public/`
+- the copy in `src/content/` (bio, experience, projects, publications, lectures)
+- Tias: her character, drawings (`src/components/tias/art.ts`) and lines (`src/content/tias.ts`)
+
+If you fork the site, please replace these with your own.

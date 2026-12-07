@@ -1,5 +1,16 @@
 import type { NextConfig } from "next";
+import { execSync } from "node:child_process";
 import { cv } from "./src/content/cv";
+
+// Footer's "Last updated": the latest commit's date (in the committer's timezone),
+// read once at build time. Falls back to the build date if git isn't available.
+function lastUpdated(): string {
+  try {
+    return execSync('git log -1 --format=%cd --date=format:%Y/%m/%d', { encoding: "utf8" }).trim();
+  } catch {
+    return new Date().toISOString().slice(0, 10).replaceAll("-", "/");
+  }
+}
 
 const nextConfig: NextConfig = {
   // Every page is prerendered at build time (static HTML). The only server code is
@@ -8,6 +19,8 @@ const nextConfig: NextConfig = {
   //
   // `cacheComponents` / `partialPrefetching` stay off: nothing here needs them.
   images: { unoptimized: true },
+
+  env: { LAST_UPDATED: lastUpdated() },
 
   async redirects() {
     // papers.published was renamed to my.publications; keep old links working.
