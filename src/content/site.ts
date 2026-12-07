@@ -37,7 +37,7 @@ export type Link = { label: string; href: string };
 
 export const profile = {
   name: "Avied Bachmid",
-  initials: "AB", // shown instead of the photo if `photo` is removed
+  initials: "AB",
   photo: { src: "/profile.webp", alt: "Portrait of Avied Bachmid" } as
     | { src: string; alt: string }
     | undefined,
