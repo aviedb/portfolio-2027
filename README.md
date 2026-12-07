@@ -4,6 +4,25 @@ My personal portfolio, live at **[avied-tias.love](https://avied-tias.love)**. T
 
 ![Screenshot of the portfolio: a personal site styled like a code editor](public/projects/portfolio.webp)
 
+## Meet Tias
+
+```
+    /\_/\
+  =( ¬.¬ )=
+   /     \    )
+  (  ) (  )  (
+   `""-""'--'
+```
+
+Tias is the site's resident kitten: an animated ASCII cat who lives at the bottom of the profile sidebar (on phones, she's docked in the bottom-right corner). She's grumpy, and she has opinions.
+
+- **Poke her** (tap or click) and she gets annoyed. Wake her up and she gets angry. Poke her three times and you're blocked.
+- **Pet her** and she might purr. Or not.
+- **Feed her** when she's hungry. Her belly empties over a few minutes, and she remembers when she last ate, even after you leave.
+- **She watches what you do.** She side-eyes the cursor, reads over your shoulder while you type in the contact form, and comments on the pages and sections you open, the CV you download, and the text you copy.
+
+If you'd rather she kept still, turn on your system's reduced-motion setting and she stops animating.
+
 ## Stack
 
 - [Next.js](https://nextjs.org) 16 (App Router) with React 19 and TypeScript
@@ -37,6 +56,8 @@ To add a page, add an entry to `files` in `site.ts`. It shows "Coming soon" unti
 
 Images are in `public/`, and project screenshots are in `public/projects/`.
 
+Everything Tias says is in **`src/content/tias.ts`**, including her comments on each file and section. Her drawings are in `src/components/tias/art.ts`. Keep them to plain ASCII and accented Latin letters (`¬ ò °`), because the mono font only loads its Latin characters and anything else knocks the drawing out of line. Her timings (how fast she gets hungry, when she naps) are constants at the top of `src/components/tias/useTias.ts`.
+
 ## Contact form
 
 The form posts to `src/app/api/contact/route.ts`, which sends the message to a Telegram chat. It needs two environment variables, which are explained in `.env.example`:
@@ -56,7 +77,8 @@ For production, add both variables in Vercel under **Project → Settings → En
 src/
   app/          routes, layout, global styles, icons, contact API route
   components/   UI sections (Hero, Experience, ThingsShipped, …) and ui/ primitives
-  content/      site copy and CV data
+    tias/       Tias: drawings, mood state machine, what she notices around the site
+  content/      site copy, CV data, Tias's lines
   lib/          contact form validation
 public/         images, project screenshots, CV
 scripts/        helper scripts

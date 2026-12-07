@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { tellTias } from "./tias/bus";
 
 const ActiveSectionContext = createContext<string | null>(null);
 
@@ -70,6 +71,11 @@ export function ActiveSectionProvider({ ids, children }: ProviderProps) {
       window.removeEventListener("scroll", pick);
     };
   }, [ids]);
+
+  // Tias has an opinion about most sections (she says it once per visit).
+  useEffect(() => {
+    if (active) tellTias({ kind: "section", id: active });
+  }, [active]);
 
   return <ActiveSectionContext.Provider value={active}>{children}</ActiveSectionContext.Provider>;
 }

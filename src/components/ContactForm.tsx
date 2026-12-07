@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { contact, profile } from "@/content/site";
 import { CONTACT_LIMITS } from "@/lib/contact";
+import { tellTias } from "./tias/bus";
 import { Icon } from "./ui/Icon";
 
 type Field = "name" | "email" | "subject" | "message";
@@ -44,6 +45,11 @@ export function ContactForm() {
 
   useEffect(() => {
     if (state.kind === "idle") shownAt.current = Date.now();
+  }, [state.kind]);
+
+  // Tias supervises every message (and takes the credit when it goes through).
+  useEffect(() => {
+    if (state.kind !== "idle") tellTias({ kind: "contact", status: state.kind });
   }, [state.kind]);
 
   const invalid = (field: Field) =>
