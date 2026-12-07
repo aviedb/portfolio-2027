@@ -332,6 +332,12 @@ export const work: Project[] = [
     kind: "Web",
     summary: "Next.js on Vercel. Prerendered pages, one small function for this contact form, no trackers.",
     stack: ["Next.js", "Tailwind CSS"],
+    link: { label: "github.com/aviedb/portfolio-2027", href: "https://github.com/aviedb/portfolio-2027" },
+    screenshot: {
+      src: "/projects/portfolio.webp",
+      alt: "This site's main window: a personal portfolio styled like a code editor.",
+      fit: "contain",
+    },
     art: "site",
     bento: "wide",
   },

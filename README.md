@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# portfolio-2027
 
-## Getting Started
+My personal portfolio, live at **[avied-tias.love](https://avied-tias.love)**. The site looks like a code editor: each section is a "file" with tabs, an explorer sidebar, and a status bar.
 
-First, run the development server:
+![Screenshot of the portfolio: a personal site styled like a code editor](public/projects/portfolio.webp)
+
+## Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router) with React 19 and TypeScript
+- [Tailwind CSS](https://tailwindcss.com) 4
+- Hosted on [Vercel](https://vercel.com)
+
+Every page is prerendered to static HTML. The only server code is the contact form's route handler, which forwards messages to Telegram so the bot token never reaches the browser. The site has no trackers or analytics.
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # only needed for the contact form
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script          | What it does                    |
+| --------------- | ------------------------------- |
+| `npm run dev`   | Start the dev server            |
+| `npm run build` | Build for production            |
+| `npm run start` | Serve the production build      |
+| `npm run lint`  | Run ESLint                      |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+Most of the copy is in **`src/content/site.ts`**: profile, the "files" shown in the editor, projects, and section text. The CV data is in `src/content/cv.ts`, and the downloadable PDF is `public/cv.pdf`.
 
-To learn more about Next.js, take a look at the following resources:
+To add a page, add an entry to `files` in `site.ts`. It shows "Coming soon" until you give it a component in `filePages` in `src/app/[file]/page.tsx`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Images are in `public/`, and project screenshots are in `public/projects/`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contact form
 
-## Deploy on Vercel
+The form posts to `src/app/api/contact/route.ts`, which sends the message to a Telegram chat. It needs two environment variables, which are explained in `.env.example`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `TELEGRAM_BOT_TOKEN`: the token you get from [@BotFather](https://t.me/BotFather)
+- `TELEGRAM_CHAT_ID`: the chat to deliver messages to. To find it, send your bot any message and then run:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+  ```bash
+  node --env-file=.env.local scripts/telegram-chat-id.mjs
+  ```
+
+For production, add both variables in Vercel under **Project → Settings → Environment Variables**. If they're missing, the form returns an error and the rest of the site still works.
+
+## Project structure
+
+```
+src/
+  app/          routes, layout, global styles, icons, contact API route
+  components/   UI sections (Hero, Experience, ThingsShipped, …) and ui/ primitives
+  content/      site copy and CV data
+  lib/          contact form validation
+public/         images, project screenshots, CV
+scripts/        helper scripts
+```
