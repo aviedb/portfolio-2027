@@ -117,7 +117,7 @@ export const hero = {
   intro:
     [
       "As a software engineer, I build ",
-      { text: "[ responsive, performant, user-friendly ]", tone: "mark" },
+      { text: "[responsive, performant, user-friendly]", tone: "mark" },
       " apps for mobile, desktop and the web. And what I learn building them goes straight back into my lecture.",
     ] satisfies Rich,
 };
@@ -366,7 +366,7 @@ export type Publication = {
   /** For a book chapter, the chapter's title (the book goes in `venue`). */
   title: string;
   /** As cited, comma-separated. Your own name (`myPublications.me`) is highlighted. */
-  authors: string;
+  authors?: string;
   /** Full venue name: the conference, journal, or book title. */
   venue: string;
   /** Short venue name shown in the meta line, e.g. "ICITEE". */
@@ -377,6 +377,8 @@ export type Publication = {
   type?: string;
   /** Shown after the venue when set. */
   isbn?: string;
+  /** E.g. "Best Paper Award". Shown in the meta line. */
+  award?: string;
   abstract?: string;
   /** Where to read it (DOI, ResearchGate, publisher…). */
   link?: string;
@@ -400,6 +402,38 @@ export const publications: Publication[] = [
   },
   {
     title:
+      "Performance Analysis of RouteSegmentation Algorithm in Identifying Perimeter Area Around Travel Route",
+    authors: "MA Bachmid, MYA Haq, MR Mumtaz, A Pinandito",
+    venue:
+      "16th International Conference on Information Technology and Electrical Engineering (ICITEE)",
+    venueShort: "ICITEE",
+    year: "2024",
+    abstract:
+      "Prior study has developed the RouteSegmentation algorithm to identify the perimeter area surrounding a route. In this study, a comparative experiment was carried out to investigate the performance of the RouteSegmentation algorithm implementation in contrast to the RouteBoxer algorithm. Both algorithms play a crucial role in geographical information systems (GIS), particularly in enhancing navigational tools by identifying points of interest along specified routes. Through systematic experimentation using various perimeter distance values and types of route, the trade-offs between processing efficiency and the granularity of the area identified by these algorithms were evaluated. The results demonstrate that RouteSegmentation maintained relatively consistent performance across different perimeter distance values and statistically significantly faster processing time than RouteBoxer. Furthermore, while the RouteBoxer algorithm benefits from larger perimeter distance values by reducing processing time, it compromises the coverage results of the algorithm and potentially undermines its usefulness in practical scenarios. This study not only provides insights into the optimal use of perimeter distance values for each algorithm but also guides users in selecting the appropriate algorithm based on their specific application needs, balancing detailed geographical analysis and runtime efficiency.",
+    link: "https://ieeexplore.ieee.org/document/10808610",
+    project: "route-segmentation",
+  },
+  {
+    title:
+      "Exploring the Impact of Ensemble Learning using Various AI Models for Software Defect Prediction",
+    
+    authors: "MR Mumtaz, MA Bachmid, RA Putri, A Pinandito",
+    venue:
+      "2nd International Conference on Technology, Engineering and Computing Applications (ICTECA)",
+    venueShort: "ICTECA",
+    year: "2024",
+  },
+  {
+    title:
+      "Exploring the Impact of Bayesian Optimization Towards Performance for Software Defect Prediction",
+    authors: "RA Putri, MR Mumtaz, MA Bachmid, H Tolle, A Pinandito",
+    venue:
+      "2nd International Conference on Technology, Engineering and Computing Applications (ICTECA)",
+    venueShort: "ICTECA",
+    year: "2024",
+  },
+  {
+    title:
       "Performance Optimization of RouteSegmentation Algorithm Using Douglas-Peucker Line Simplification Approach",
     authors: "MA Bachmid, MR Mumtaz, MYA Haq, A Pinandito",
     venue:
@@ -413,16 +447,48 @@ export const publications: Publication[] = [
   },
   {
     title:
-      "Performance Analysis of RouteSegmentation Algorithm in Identifying Perimeter Area Around Travel Route",
-    authors: "MA Bachmid, MYA Haq, MR Mumtaz, A Pinandito",
+      "The Influence of Tolerance Distance on Douglas-Peucker Line Simplification Algorithm Performance",
+    authors: "MYA Haq, MA Bachmid, RB Paramadani, RS Sianturi, A Pinandito",
     venue:
-      "16th International Conference on Information Technology and Electrical Engineering (ICITEE)",
-    venueShort: "ICITEE",
+      "9th International Conference on Sustainable Information Engineering and Technology (SIET)",
+    venueShort: "SIET",
     year: "2024",
-    abstract:
-      "Prior study has developed the RouteSegmentation algorithm to identify the perimeter area surrounding a route. In this study, a comparative experiment was carried out to investigate the performance of the RouteSegmentation algorithm implementation in contrast to the RouteBoxer algorithm. Both algorithms play a crucial role in geographical information systems (GIS), particularly in enhancing navigational tools by identifying points of interest along specified routes. Through systematic experimentation using various perimeter distance values and types of route, the trade-offs between processing efficiency and the granularity of the area identified by these algorithms were evaluated. The results demonstrate that RouteSegmentation maintained relatively consistent performance across different perimeter distance values and statistically significantly faster processing time than RouteBoxer. Furthermore, while the RouteBoxer algorithm benefits from larger perimeter distance values by reducing processing time, it compromises the coverage results of the algorithm and potentially undermines its usefulness in practical scenarios. This study not only provides insights into the optimal use of perimeter distance values for each algorithm but also guides users in selecting the appropriate algorithm based on their specific application needs, balancing detailed geographical analysis and runtime efficiency.",
-    link: "https://doi.org/10.1109/ICITEE62483.2024.10808610",
-    project: "route-segmentation",
+  },
+  {
+    title:
+      "Optimizing Public Transit Route Recommendation Systems Using Time-Based Dijkstra Algorithm: A Case Study",
+    authors: "HI Fathoni, MA Bachmid, RBM Ghifari, MR Mumtaz, A Pinandito",
+    venue:
+      "9th International Conference on Sustainable Information Engineering and Technology (SIET)",
+    venueShort: "SIET",
+    year: "2024",
+  },
+  {
+    title:
+      "Time-Based Geofencing for Efficient Point-Of-Interest Selection",
+    authors: "RBM Ghifari, MA Bachmid, HI Fathoni, A Pinandito",
+    venue:
+      "9th International Conference on Sustainable Information Engineering and Technology (SIET)",
+    venueShort: "SIET",
+    year: "2024",
+  },
+  {
+    title:
+      "Comparative Analysis of Lossy Image Formats with Huffman Encoding Across Different Resolutions",
+    authors: "MR Mumtaz, MA Bachmid, HI Fathoni, F Utaminingrum, A Pinandito",
+    venue:
+      "9th International Conference on Sustainable Information Engineering and Technology (SIET)",
+    venueShort: "SIET",
+    year: "2024",
+  },
+  {
+    title:
+      "Exploring the Impact of Various Image Compression on Machine and Deep Learning Model Accuracy",
+    authors: "MR Mumtaz, MA Bachmid, F Utaminingrum, A Pinandito",
+    venue:
+      "9th International Conference on Sustainable Information Engineering and Technology (SIET)",
+    venueShort: "SIET",
+    year: "2024",
   },
   {
     title:
@@ -435,7 +501,30 @@ export const publications: Publication[] = [
     abstract:
       "This paper introduces RouteSegmentation, an algorithm to identify the perimeter area that surrounds a travel route. RouteSegmentation, which is suggested in this study, consists of two main processes: generating the segment polygons and merging all the segment polygons into a single polygon depicting the perimeter area surrounding the route. A comprehensive performance analysis of RouteSegmentation, including a comparison of three different polygon union methods for the second process of the algorithm, is presented. The results demonstrate that for the first process, which is generating segment polygons, RouteSegmentation maintains consistent performance across a range of numbers of points. The second process, with the comparison of three different polygon union methods, results in a tie between the Unary Union and Cascaded Union, and both outperform the Overlay Union in terms of performance. Therefore, the Unary Union or Cascaded Union method is a fine choice for the second process to apply in RouteSegmentation.",
     link: "https://www.researchgate.net/publication/387141598_RouteSegmentation_Algorithm_to_Identify_Perimeter_Area_Surrounding_Travel_Path_for_Improved_Navigation_and_POI_Detection",
+    award: "Best Paper Award",
     project: "route-segmentation",
+  },
+  {
+    title:
+      "The Impact of Gamification Towards Repurchase Intention in E-Wallet Application",
+    authors: "MR Mumtaz, MA Bachmid, G Pradipta, H Tolle, A Pinandito",
+    venue:
+      "3rd International Conference On Multidisciplinary Applications of Information Technology (ICOMIT)",
+    venueShort: "ICOMIT",
+    year: "2024",
+  },
+  {
+    title:
+      "Pengembangan Aplikasi Pencarian dan Penawaran Kerja Paruh Waktu untuk Usaha Mikro, Kecil, dan Menengah (UMKM) berbasis Progressive Web App (Studi Kasus Kota Malang)",
+    authors: "MA Bachmid, MT Ananta, KC Brata",
+    venue:
+      "Jurnal Pengembangan dan Teknologi Informasi dan Ilmu Komputer (J-PTIIK)",
+    year: "2023",
+    abstract:
+      "UMKM di Kota Malang seringkali mempekerjakan karyawan dengan kontrak paruh waktu, terutama karena kesulitan mendapatkan permodalan dan adanya banyak mahasiswa yang siap bekerja paruh waktu. Bagi mahasiswa, bekerja paruh waktu merupakan cara untuk mendapatkan pengalaman kerja serta uang jajan tambahan. Namun, sejauh ini proses rekrutmen karyawan UMKM masih mengandalkan forum pada sosial media seperti Facebook dan seringkali mengalami kesulitan karena keterbatasan pada forum lowongan kerja tersebut, seperti relevansi yang kurang baik, tidak adanya template pada posting lowongan, dan jarangnya pembaharuan informasi. Untuk mengatasi masalah tersebut, peneliti mengembangkan sebuah aplikasi pencarian dan penawaran kerja paruh waktu bernama Jobhere yang dikembangkan dengan teknologi progressive web app. Aplikasi Jobhere dikembangkan dengan metodologi SDLC waterfall. Penggunaan metodologi waterfall dikarenakan kebutuhan fungsional sistem sudah terdefinisikan diawal pengembangan dan tidak diperlukan iterasi dan perubahan kebutuhan.",
+    link: "https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/11968",
+    type: "Journal article",
+    project: "jobhere",
   },
 ];
 

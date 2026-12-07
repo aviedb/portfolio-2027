@@ -53,7 +53,7 @@ function Authors({ authors }: { authors: string }) {
         <Fragment key={i}>
           {i > 0 && ", "}
           {name === myPublications.me ? (
-            <span className="font-medium text-text">{name}</span>
+            <span className="font-medium text-accent">{name}</span>
           ) : (
             name
           )}
@@ -78,7 +78,8 @@ function PaperEntry({ entry }: { entry: Entry }) {
   const meta = [
     [p.venueShort, p.year].filter(Boolean).join(" "),
     p.type ?? "Conference paper",
-  ];
+    p.award,
+  ].filter(Boolean);
 
   return (
     <li className="rule-t grid grid-cols-[40px_minmax(0,1fr)] gap-x-2 py-6 sm:grid-cols-[56px_minmax(0,1fr)]">
@@ -108,9 +109,11 @@ function PaperEntry({ entry }: { entry: Entry }) {
             p.title
           )}
         </h3>
-        <p className="text-sm text-soft">
-          <Authors authors={p.authors} />
-        </p>
+        {p.authors && (
+          <p className="text-sm text-soft">
+            <Authors authors={p.authors} />
+          </p>
+        )}
         <p className="text-sm text-muted">
           <span className="italic">{p.venue}</span>
           {p.isbn && (
