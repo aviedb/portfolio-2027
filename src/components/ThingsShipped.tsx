@@ -18,7 +18,7 @@ const tileSpan: Record<Size, string> = {
   small: "",
   wide: "@md:col-span-2",
   tall: "@md:row-span-2",
-  large: "@md:col-span-2 @md:row-span-2",
+  large: "@md:col-span-2 @md:row-span-2 @3xl:col-span-3",
 };
 
 /** Lines of body text each tile size shows (clamped so the text block never overflows). */

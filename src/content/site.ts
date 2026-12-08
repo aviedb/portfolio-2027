@@ -234,24 +234,6 @@ export const work: Project[] = [
     bento: "large",
   },
   {
-    id: "urban-echo",
-    name: "Urban Echo",
-    kind: "Web app",
-    summary:
-      "A digital twin of a city's transport network and its population, powered by agent-based simulation.",
-    description:
-      "Urban Echo gives transport planners a dynamic digital twin of a city's transport network and its individual residents, powered by advanced agent-based simulations.",
-    link: { label: "urban-echo-demo.vercel.app", href: "https://urban-echo-demo.vercel.app/" },
-    screenshot: {
-      src: "/projects/urban-echo.webp",
-      alt: "Urban Echo's main window: a map of a city with a transport network and individual residents, with a control panel for adjusting simulation parameters.",
-      fit: "contain",
-    },
-    art: "site",
-    bento: "small",
-    home: "mentioned"
-  },
-  {
     id: "la-reflect",
     name: "LA-Reflect",
     kind: "Web platform",
@@ -259,55 +241,97 @@ export const work: Project[] = [
       "Helps teachers build multimedia learning activities and track how their students engage with them.",
     description:
       "LA-Reflect helps teachers create activities with multimedia content, and tracks the learning interactions and artefacts their students produce.",
-    link: { label: "https://lareflect.edublab.net", href: "https://lareflect.edublab.net" }, //https://mdl.ireflect.la/my/courses.php
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+      link: { label: "https://lareflect.edublab.net", href: "https://lareflect.edublab.net" }, //https://mdl.ireflect.la/my/courses.php
     screenshot: {
       src: "/projects/lareflect.webp",
       alt: "LA-Reflect's main window: a dashboard showing various learning activities and student engagement metrics.",
       fit: "contain",
     },
     art: "site",
-    bento: "small",
+    bento: "wide",
     home: "mentioned"
   },
   {
-    id: "route-segmentation",
-    name: "RouteSegmentation",
-    kind: "Research demo",
-    status: "ICITEE 2024",
-    summary: "An algorithm that identifies the perimeter area surrounding a travel path.",
+    id: "urban-echo",
+    name: "Urban Echo",
+    kind: "Web app",
+    summary:
+      "A digital twin of a city's transport network and its population, powered by agent-based simulation.",
     description:
-      "RouteSegmentation is an algorithm that identifies the perimeter area surrounding a travel path. This web demo shows the algorithm for ICITEE 2024.",
-    link: {
-      label: "routesegmentation-icitee.vercel.app",
-      href: "https://routesegmentation-icitee.vercel.app",
+      "Urban Echo gives transport planners a dynamic digital twin of a city's transport network and its individual residents, powered by advanced agent-based simulations.",
+    stack: ["Next.js", "TypeScript", "Vercel", "Tailwind CSS"],
+      link: { label: "urban-echo-demo.vercel.app", href: "https://urban-echo-demo.vercel.app/" },
+    screenshot: {
+      src: "/projects/urban-echo.webp",
+      alt: "Urban Echo's main window: a map of a city with a transport network and individual residents, with a control panel for adjusting simulation parameters.",
+      fit: "contain",
     },
     art: "site",
     bento: "wide",
     home: "mentioned"
   },
   {
+    id: "route-segmentation",
+    name: "RouteSegmentation Algorithm",
+    kind: "Algorithm",
+    // status: "ICITEE 2024",
+    summary: "An algorithm that identifies the perimeter area surrounding a travel path. proven to be faster than RouteBoxer (Google Maps's implementation).",
+    description:
+      "RouteSegmentation is an algorithm that identifies the perimeter area surrounding a travel path. It has been proven to be faster than RouteBoxer, the algorithm used in Google Maps, while maintaining consistent performance across different perimeter distance values.",
+    stack: ["Dijkstra", "Douglas-Peucker", "Android", "Java"],
+      link: {
+      label: "GitHub - Public-RouteSegmentation",
+      href: "https://github.com/aviedb/Public-RouteSegmentation",
+    },
+    screenshot: {
+      src: "/projects/route-segmentation.webp",
+      alt: "RouteSegmentation Algorithm's visualization of the perimeter area surrounding a travel path.",
+      fit: "contain",
+    },
+    art: "site",
+    bento: "large",
+    home: "mentioned"
+  },
+  {
+    id: "creator-advance",
+    name: "Creator Advance",
+    kind: "Web platform",
+    summary:
+      "Helping YouTube creators access their earnings faster with weekly advances.",
+    description:
+      "Creator Advance helps YouTube creators manage their content and finances, providing them with faster access to their earnings through weekly advances.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    link: { label: "https://creatoradvance.com/", href: "https://creatoradvance.com/" },
+    screenshot: {
+      src: "/projects/creator-advance.webp",
+      alt: "Creator Advance's main window: a dashboard showing various financial metrics and content management tools.",
+      fit: "contain",
+    },
+    art: "site",
+    bento: "small",
+  },
+  {
     id: "go-coco-ai",
     name: "Go Coco AI",
     kind: "Mobile app",
     summary: "A mobile app for AI-driven art creation and print-on-demand services.",
+    stack: ["React Native", "Expo", "TypeScript"],
     // link: { label: "App Store", href: "https://apps.apple.com/us/app/go-coco-ai/id6469733391" },
+    screenshot: {
+      src: "/projects/go-coco-ai.webp",
+      alt: "Go Coco AI's checkout window: a list of AI-generated artworks with options to select and purchase them.",
+      fit: "contain",
+    },
     art: "phone",
-    bento: "tall",
-  },
-  {
-    id: "jobhere",
-    name: "Jobhere",
-    kind: "Progressive web app",
-    summary: "A freelance job platform connecting freelancers and employers.",
-    link: { label: "jobhere.vercel.app", href: "https://jobhere.vercel.app" },
-    art: "site",
-    bento: "wide",
+    bento: "small",
   },
   {
     id: "mykedai",
     name: "myKedai",
     kind: "Mobile app",
     summary: "A mobile app that facilitates sales for Telin Malaysia's internal departments.",
+    stack: ["React Native", "JavaScript"],
     link: { label: "Google Play Store", href: "https://play.google.com/store/apps/details?id=hash.myriatek.telinmy.dealer" },
     screenshot: {
       src: "/projects/myKedai.webp",
@@ -323,15 +347,26 @@ export const work: Project[] = [
     kind: "Teaching kits",
     summary:
       "Weekly study materials, slides, and live demos for programming and IT courses, from UI/UX Design to Data Mining.",
+    // stack: ["PowerPoint", "Modular"],
     art: "decks",
-    bento: "wide",
+    bento: "small",
+  },
+  {
+    id: "jobhere",
+    name: "Jobhere",
+    kind: "Progressive web app",
+    summary: "A freelance job platform connecting freelancers and employers.",
+    stack: ["Next.js", "Next-pwa", "TypeScript", "Firebase", "Vercel", "Tailwind CSS"],
+    link: { label: "jobhere.vercel.app", href: "https://jobhere.vercel.app" },
+    art: "phone",
+    bento: "small",
   },
   {
     id: "this-site",
     name: "This site",
     kind: "Web",
     summary: "Next.js on Vercel. Prerendered pages, one small function for this contact form, no trackers.",
-    stack: ["Next.js", "Tailwind CSS"],
+    stack: ["Next.js", "TypeScript", "Vercel", "Tailwind CSS"],
     link: { label: "github.com/aviedb/portfolio-2027", href: "https://github.com/aviedb/portfolio-2027" },
     screenshot: {
       src: "/projects/portfolio.webp",
@@ -355,7 +390,7 @@ export const thingsShipped = {
   eyebrow: "// things.shipped",
   title: "Everything I've shipped",
   intro:
-    "Apps, platforms, research demos and teaching material.",
+    "Apps, platforms, algorithms and teaching material.",
 };
 
 /* ------------------------------------------------------------------ */
