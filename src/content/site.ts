@@ -234,19 +234,19 @@ export const work: Project[] = [
     bento: "large",
   },
   {
-    id: "learning-sti",
-    name: "LearningSTI",
+    id: "stidio",
+    name: "Stidio: STI Studio",
     kind: "Web platform",
     status: "PWA",
     summary:
       "Learning Management System for the System and Information Technology Program, Faculty of Engineering, UM Kendari.",
     description:
-      "LearningSTI is a Learning Management System (LMS) designed for the System and Information Technology Program at the Faculty of Engineering, UM Kendari. It provides a centralized platform for students and faculty to access course materials, submit assignments, and track academic progress.",
+      "Stidio is a Learning Management System (LMS) designed for the System and Information Technology Program at the Faculty of Engineering, UM Kendari. It provides a centralized platform for students and faculty to access course materials, submit assignments, and track academic progress.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Neon", "Vercel"],
-    link: { label: "https://learning-sti.vercel.app/", href: "https://learning-sti.vercel.app/" },
+    link: { label: "https://stidio.vercel.app/", href: "https://stidio.vercel.app/" },
     screenshot: {
-      src: "/projects/learning-sti.webp",
-      alt: "LearningSTI's main window: a dashboard showing various courses, assignments, and student progress metrics.",
+      src: "/projects/stidio.webp",
+      alt: "Stidio's main window: a dashboard showing various courses, assignments, and student progress metrics.",
       fit: "contain",
     },
     art: "site",
