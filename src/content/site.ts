@@ -453,7 +453,8 @@ export const publications: Publication[] = [
     venue: "Metodologi Penelitian Teknologi Informasi: Panduan Meneliti di Dunia Digital",
     year: "2026",
     type: "Book chapter",
-    // Add `link` and `isbn` once the book is out.
+    isbn: "978-634-03-1161-7",
+    link: "https://arahcahayamedia.my.id/product/metodologipenelitian-teknologi-informasi/",
   },
   {
     title:
