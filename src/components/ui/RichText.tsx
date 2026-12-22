@@ -13,7 +13,8 @@ export function RichText({ value }: { value: Rich }) {
     <>
       {value.map((segment, i) => {
         if (typeof segment === "string") return <Fragment key={i}>{segment}</Fragment>;
-        if ("br" in segment) return <br key={i} />;
+        // The space keeps the words apart when the text is read without its line breaks.
+        if ("br" in segment) return <Fragment key={i}> <br /></Fragment>;
         return (
           <span key={i} className={toneClass[segment.tone]}>
             {segment.text}

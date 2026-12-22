@@ -67,6 +67,13 @@ export const meta = {
   title: "Avied Bachmid",
   description:
     "Software engineer and lecturer. I build things, and teach the next batch of engineers how to build things.",
+  /** Picture shown when a page is shared (LinkedIn, WhatsApp…). 1200×630, in /public. */
+  previewImage: {
+    url: "/og.png",
+    width: 1200,
+    height: 630,
+    alt: "Avied Bachmid, software engineer and lecturer. The card is styled like a code editor, with a photo of Avied on the right.",
+  },
 };
 
 /**
@@ -82,6 +89,29 @@ export const files: EditorFile[] = [
   { name: "my.lectures", href: "/my-lectures" },
   { name: "my.publications", href: "/my-publications" },
 ];
+
+/**
+ * What search results and link previews show for each file, keyed by its `href`.
+ * Keep titles under about 60 characters and descriptions under about 160. Every page
+ * except the homepage gets " · Avied Bachmid" added to its title.
+ */
+export const seo: Record<string, { title: string; description: string }> = {
+  "/": {
+    title: "Avied Bachmid – Software Engineer & Lecturer in Indonesia",
+    description:
+      "Avied Bachmid is a software engineer and lecturer in Kendari, Indonesia, building mobile, desktop and web apps and teaching at UM Kendari.",
+  },
+  "/things-shipped": {
+    title: "Projects: Mac, Mobile & Web Apps",
+    description:
+      "Apps, platforms and algorithms by Avied Bachmid, including Ringan for macOS, the Stidio learning platform, Urban Echo and RouteSegmentation.",
+  },
+  "/my-publications": {
+    title: "Publications & Research Papers",
+    description:
+      "Papers and book chapters by Avied Bachmid on route segmentation, navigation, mobile performance, software defect prediction and image compression.",
+  },
+};
 
 /** Placeholder for files that don't have content yet. */
 export const comingSoon = {
@@ -211,7 +241,7 @@ export const work: Project[] = [
     link: { label: "github.com/aviedb/Ringan.app", href: "https://github.com/aviedb/Ringan.app" },
     screenshot: {
       src: "/projects/ringan.webp",
-      alt: "Ringan's main window: a drop zone reading “Drop files or a folder anywhere” with a Choose Files button, above a list of recently processed files and how much space was saved.",
+      alt: "Ringan's main window compressing a photo from 1.2 MB to 200 KB, with a before and after slider in the middle and target size options on the right.",
       fit: "contain",
     },
     art: "window",
@@ -430,6 +460,8 @@ export type Publication = {
   year: string;
   /** Defaults to "Conference paper". E.g. "Journal article", "Book chapter". */
   type?: string;
+  /** Language it's written in, when that isn't English. */
+  lang?: "id";
   /** Shown after the venue when set. */
   isbn?: string;
   /** E.g. "Best Paper Award". Shown in the meta line. */
@@ -453,6 +485,7 @@ export const publications: Publication[] = [
     venue: "Metodologi Penelitian Teknologi Informasi: Panduan Meneliti di Dunia Digital",
     year: "2026",
     type: "Book chapter",
+    lang: "id",
     isbn: "978-634-03-1161-7",
     link: "https://arahcahayamedia.my.id/product/metodologipenelitian-teknologi-informasi/",
   },
@@ -580,6 +613,7 @@ export const publications: Publication[] = [
       "UMKM di Kota Malang seringkali mempekerjakan karyawan dengan kontrak paruh waktu, terutama karena kesulitan mendapatkan permodalan dan adanya banyak mahasiswa yang siap bekerja paruh waktu. Bagi mahasiswa, bekerja paruh waktu merupakan cara untuk mendapatkan pengalaman kerja serta uang jajan tambahan. Namun, sejauh ini proses rekrutmen karyawan UMKM masih mengandalkan forum pada sosial media seperti Facebook dan seringkali mengalami kesulitan karena keterbatasan pada forum lowongan kerja tersebut, seperti relevansi yang kurang baik, tidak adanya template pada posting lowongan, dan jarangnya pembaharuan informasi. Untuk mengatasi masalah tersebut, peneliti mengembangkan sebuah aplikasi pencarian dan penawaran kerja paruh waktu bernama Jobhere yang dikembangkan dengan teknologi progressive web app. Aplikasi Jobhere dikembangkan dengan metodologi SDLC waterfall. Penggunaan metodologi waterfall dikarenakan kebutuhan fungsional sistem sudah terdefinisikan diawal pengembangan dan tidak diperlukan iterasi dan perubahan kebutuhan.",
     link: "https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/11968",
     type: "Journal article",
+    lang: "id",
     project: "jobhere",
   },
 ];

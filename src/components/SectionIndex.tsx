@@ -15,9 +15,9 @@ export function SectionIndex({ items }: { items: readonly Item[] }) {
       // Desktop: pinned between the fixed header and footer.
       className="border-t border-line px-5 py-8 font-mono text-xs sm:px-6 lg:scrollbar-thin lg:sticky lg:top-(--header-h) lg:h-panel lg:self-start lg:overflow-y-auto lg:border-t-0 lg:border-l"
     >
-      <h2 id="section-index-title" className="mb-3 text-muted">
+      <p id="section-index-title" className="mb-3 text-muted">
         On this page
-      </h2>
+      </p>
       {items.length === 0 ? (
         <p className="text-dim">{comingSoon.outlineEmpty}</p>
       ) : (

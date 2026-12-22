@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { execSync } from "node:child_process";
 import { cv } from "./src/content/cv";
+import { siteUrl } from "./src/content/url";
 
 // Footer's "Last updated": the latest commit's date (in the committer's timezone),
 // read once at build time. Falls back to the build date if git isn't available.
@@ -23,8 +24,17 @@ const nextConfig: NextConfig = {
   env: { LAST_UPDATED: lastUpdated() },
 
   async redirects() {
-    // papers.published was renamed to my.publications; keep old links working.
-    return [{ source: "/papers-published", destination: "/my-publications", permanent: true }];
+    return [
+      // One address for the whole site: www → no www, so search engines don't see two copies.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: `www.${new URL(siteUrl).host}` }],
+        destination: `${siteUrl}/:path*`,
+        permanent: true,
+      },
+      // papers.published was renamed to my.publications; keep old links working.
+      { source: "/papers-published", destination: "/my-publications", permanent: true },
+    ];
   },
 
   async headers() {

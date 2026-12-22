@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { ProfileSidebar } from "@/components/ProfileSidebar";
 import { TopBar } from "@/components/TopBar";
 import { meta } from "@/content/site";
+import { siteUrl } from "@/content/url";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -23,7 +24,9 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+// Defaults. Each page adds its own title, description and canonical URL (src/lib/seo.ts).
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: meta.title, template: `%s · ${meta.title}` },
   description: meta.description,
 };

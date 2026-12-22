@@ -52,7 +52,9 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 Most of the copy is in **`src/content/site.ts`**: profile, the "files" shown in the editor, projects, and section text. The CV data is in `src/content/cv.ts`, and the downloadable PDF is `public/cv.pdf`.
 
-To add a page, add an entry to `files` in `site.ts`. It shows "Coming soon" until you give it a component in `filePages` in `src/app/[file]/page.tsx`.
+To add a page, add an entry to `files` in `site.ts`. It shows "Coming soon", and stays out of search results and the sitemap, until you give it a component in `filePages` in `src/components/filePages.ts`. Give it a search title and description in `seo` in `site.ts` too.
+
+The site's address is in `src/content/url.ts`. The link preview image is `public/og.png`.
 
 Images are in `public/`, and project screenshots are in `public/projects/`.
 

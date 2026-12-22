@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Editor } from "@/components/Editor";
 import { SectionIndex } from "@/components/SectionIndex";
-import { Publications } from "@/components/Publications";
-import { ThingsShipped } from "@/components/ThingsShipped";
+import { filePages } from "@/components/filePages";
 import { comingSoon, files } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
 /** Every file except the homepage gets its own static page, e.g. /things-shipped. */
 const otherFiles = files.filter((f) => f.href !== "/");
@@ -16,19 +16,16 @@ export function generateStaticParams() {
   return otherFiles.map((f) => ({ file: f.href.slice(1) }));
 }
 
-/** Files that have real content. Anything else listed in `files` shows "Coming soon". */
-const filePages: Record<string, () => React.ReactNode> = {
-  "/things-shipped": ThingsShipped,
-  "/my-publications": Publications,
-};
-
 function findFile(slug: string) {
   return otherFiles.find((f) => f.href === `/${slug}`);
 }
 
 export async function generateMetadata(props: PageProps<"/[file]">): Promise<Metadata> {
   const file = findFile((await props.params).file);
-  return { title: file?.name };
+  if (!file) return {};
+  const metadata = pageMetadata(file.href, file.name);
+  // Keep empty "Coming soon" pages out of search results until they have content.
+  return filePages[file.href] ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function FilePage(props: PageProps<"/[file]">) {

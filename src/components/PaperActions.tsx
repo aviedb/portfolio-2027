@@ -7,6 +7,8 @@ type PaperActionsProps = {
   /** Used to link the toggle to the abstract it controls. */
   id: string;
   abstract?: string;
+  /** The abstract's language, when it isn't English. */
+  lang?: string;
   /** Links shown on the same line as the toggle. */
   children: React.ReactNode;
 };
@@ -15,7 +17,7 @@ type PaperActionsProps = {
  * One 24px line of actions (abstract toggle + links), with the abstract below it.
  * The abstract is in the static HTML (hidden), so it's still indexed.
  */
-export function PaperActions({ id, abstract, children }: PaperActionsProps) {
+export function PaperActions({ id, abstract, lang, children }: PaperActionsProps) {
   const [open, setOpen] = useState(false);
   const abstractId = `${id}-abstract`;
 
@@ -44,6 +46,7 @@ export function PaperActions({ id, abstract, children }: PaperActionsProps) {
       {abstract && (
         <p
           id={abstractId}
+          lang={lang}
           hidden={!open}
           className="mt-6 max-w-[72ch] border-l border-line-heavy pl-4 text-sm text-soft"
         >

@@ -1,4 +1,5 @@
 import { experience } from "@/content/site";
+import { EyebrowHeading } from "./ui/SectionHeader";
 
 // Grid: every vertical size here is a multiple of the 24px editor line.
 export function Experience() {
@@ -8,9 +9,7 @@ export function Experience() {
       aria-labelledby="experience-title"
       className="rule-b flex flex-col gap-6 py-12 sm:py-[72px]"
     >
-      <h2 id="experience-title" className="font-mono text-xs text-muted">
-        {experience.eyebrow}
-      </h2>
+      <EyebrowHeading id="experience-title">{experience.eyebrow}</EyebrowHeading>
       <ol className="rule-b flex flex-col">
         {experience.items.map((item, i) => (
           <li

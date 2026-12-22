@@ -5,6 +5,24 @@ export function Eyebrow({ children, className = "" }: { children: React.ReactNod
   return <p className={`font-mono text-xs text-muted ${className}`}>{children}</p>;
 }
 
+/**
+ * An eyebrow that is also the section's h2, for sections without a big title.
+ * "§ 03 / experience" looks the same, but the "§ 03 / " part is drawn with CSS so the
+ * heading's text is just "experience".
+ */
+export function EyebrowHeading({ id, children }: { id: string; children: string }) {
+  const [, prefix, label] = children.match(/^(.* \/ )?(.*)$/) ?? [];
+  return (
+    <h2
+      id={id}
+      data-prefix={prefix}
+      className="font-mono text-xs text-muted before:content-[attr(data-prefix)]"
+    >
+      {label}
+    </h2>
+  );
+}
+
 /** Section title: 40px type on a 48px (two-line) line height. */
 export const h2Class = "font-display text-[40px] leading-[48px] font-semibold tracking-[-0.02em]";
 

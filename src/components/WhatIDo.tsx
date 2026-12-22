@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { publications, whatIDo, work, type WhatIDoRow } from "@/content/site";
 import { ArrowLink } from "./ui/ArrowLink";
+import { EyebrowHeading } from "./ui/SectionHeader";
 
 /** Live counts for the files a row links to, so they never go stale. */
 const fileCounts: Record<string, string> = {
@@ -57,9 +58,7 @@ export function WhatIDo() {
       aria-labelledby="teaching-title"
       className="rule-b flex flex-col gap-6 py-12 sm:py-[72px]"
     >
-      <h2 id="teaching-title" className="font-mono text-xs text-muted">
-        {whatIDo.eyebrow}
-      </h2>
+      <EyebrowHeading id="teaching-title">{whatIDo.eyebrow}</EyebrowHeading>
 
       <div className="rule-b flex flex-col">
         {whatIDo.rows.map((row) => (

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { IconName } from "@/content/site";
 import { Icon } from "./Icon";
+import { NewTabHint } from "./NewTabHint";
 
 type ArrowLinkProps = {
   href: string;
@@ -40,7 +41,7 @@ export function ArrowLink({ href, children, icon = "arrow-right" }: ArrowLinkPro
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {content}
-      {external && <span className="sr-only">(opens in a new tab)</span>}
+      {external && <NewTabHint />}
     </a>
   );
 }

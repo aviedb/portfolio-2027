@@ -37,6 +37,9 @@ export function About() {
           <img
             src={portrait.src}
             alt={portrait.alt}
+            width={600}
+            height={800}
+            loading="lazy"
             className="frame frame-strong h-[384px] w-full rounded-panel object-cover"
           />
         ) : (

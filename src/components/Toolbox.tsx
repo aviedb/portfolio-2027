@@ -1,4 +1,5 @@
 import { toolbox } from "@/content/site";
+import { EyebrowHeading } from "./ui/SectionHeader";
 
 // Grid: every vertical size here is a multiple of the 24px editor line.
 // Cell borders are drawn with rule-grid / rule-cell so they take up no space.
@@ -9,9 +10,7 @@ export function Toolbox() {
       aria-labelledby="stack-title"
       className="rule-b flex flex-col gap-6 py-12 sm:py-[72px]"
     >
-      <h2 id="stack-title" className="font-mono text-xs text-muted">
-        {toolbox.eyebrow}
-      </h2>
+      <EyebrowHeading id="stack-title">{toolbox.eyebrow}</EyebrowHeading>
       <dl
         aria-label={toolbox.label}
         className="rule-grid grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))]"

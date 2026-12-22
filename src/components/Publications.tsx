@@ -5,11 +5,14 @@ import {
   work,
   type Publication,
 } from "@/content/site";
+import { publicationsJsonLd } from "@/lib/structured-data";
 import { ActiveSectionProvider } from "./ActiveSection";
 import { Editor } from "./Editor";
 import { PaperActions } from "./PaperActions";
 import { SectionIndex } from "./SectionIndex";
 import { ArrowLink } from "./ui/ArrowLink";
+import { JsonLd } from "./ui/JsonLd";
+import { NewTabHint } from "./ui/NewTabHint";
 import { Eyebrow, h2Class } from "./ui/SectionHeader";
 
 type Entry = { paper: Publication; number: number; key: string };
@@ -93,6 +96,7 @@ function PaperEntry({ entry }: { entry: Entry }) {
         <p className="font-mono text-xs text-muted">{meta.join(" · ")}</p>
         <h3
           id={`${key}-title`}
+          lang={p.lang}
           className="font-display text-[20px] font-semibold"
         >
           {p.link ? (
@@ -103,7 +107,7 @@ function PaperEntry({ entry }: { entry: Entry }) {
               className="no-underline transition-colors hover:text-accent-hover"
             >
               {p.title}
-              <span className="sr-only"> (opens in a new tab)</span>
+              <NewTabHint />
             </a>
           ) : (
             p.title
@@ -115,7 +119,7 @@ function PaperEntry({ entry }: { entry: Entry }) {
           </p>
         )}
         <p className="text-sm text-muted">
-          <span className="italic">{p.venue}</span>
+          <span lang={p.lang} className="italic">{p.venue}</span>
           {p.isbn && (
             <span className="font-mono text-xs"> · ISBN {p.isbn}</span>
           )}
@@ -123,7 +127,7 @@ function PaperEntry({ entry }: { entry: Entry }) {
 
         {(p.abstract || p.link || project) && (
           <div className="mt-6">
-            <PaperActions id={key} abstract={p.abstract}>
+            <PaperActions id={key} abstract={p.abstract} lang={p.lang}>
               {p.link && (
                 <ArrowLink href={p.link} icon="arrow-up-right">
                   {hostOf(p.link)}
@@ -151,6 +155,7 @@ export function Publications() {
   return (
     <ActiveSectionProvider ids={groups.map((g) => yearId(g.year))}>
       <Editor>
+        <JsonLd data={publicationsJsonLd} />
         <div className="flex flex-col gap-12 pt-6 pb-12 sm:pt-[72px] sm:pb-24">
           <header className="flex flex-col gap-6">
             <div>

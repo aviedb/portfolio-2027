@@ -1,9 +1,12 @@
 import { thingsShipped, work, type Project } from "@/content/site";
+import { projectsJsonLd } from "@/lib/structured-data";
 import { ActiveSectionProvider } from "./ActiveSection";
 import { Editor } from "./Editor";
 import { ProjectMedia, projectLabel } from "./ProjectMedia";
 import { SectionIndex } from "./SectionIndex";
 import { chipOutlineClass } from "./ui/chip";
+import { JsonLd } from "./ui/JsonLd";
+import { NewTabHint } from "./ui/NewTabHint";
 import { Eyebrow, h2Class } from "./ui/SectionHeader";
 
 type Size = NonNullable<Project["bento"]>;
@@ -68,7 +71,7 @@ function BentoTile({ project: p, index }: { project: Project; index: number }) {
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
               {p.name}
-              {external && <span className="sr-only"> (opens in a new tab)</span>}
+              {external && <NewTabHint />}
             </a>
           ) : (
             p.name
@@ -104,6 +107,7 @@ export function ThingsShipped() {
   return (
     <ActiveSectionProvider ids={work.map((p) => p.id)}>
       <Editor>
+        <JsonLd data={projectsJsonLd} />
         <section
           aria-labelledby="shipped-title"
           className="flex flex-col gap-6 pt-6 pb-12 sm:pt-[72px] sm:pb-24"

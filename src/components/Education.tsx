@@ -1,4 +1,5 @@
 import { education } from "@/content/site";
+import { EyebrowHeading } from "./ui/SectionHeader";
 
 // Grid: every vertical size here is a multiple of the 24px editor line.
 // Laid out like Experience (dates on the left) so the two read as one background block.
@@ -9,9 +10,7 @@ export function Education() {
       aria-labelledby="education-title"
       className="rule-b flex flex-col gap-6 py-12 sm:py-[72px]"
     >
-      <h2 id="education-title" className="font-mono text-xs text-muted">
-        {education.eyebrow}
-      </h2>
+      <EyebrowHeading id="education-title">{education.eyebrow}</EyebrowHeading>
       <ol className="rule-b flex flex-col">
         {education.items.map((item) => (
           <li

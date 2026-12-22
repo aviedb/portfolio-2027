@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { About } from "@/components/About";
 import { ActiveSectionProvider } from "@/components/ActiveSection";
 import { Contact } from "@/components/Contact";
@@ -11,7 +12,12 @@ import { SectionIndex } from "@/components/SectionIndex";
 import { Toolbox } from "@/components/Toolbox";
 import { WhatIDo } from "@/components/WhatIDo";
 import { WorkSection } from "@/components/WorkSection";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { sections } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
+import { homeJsonLd } from "@/lib/structured-data";
+
+export const metadata: Metadata = pageMetadata("/");
 
 const sectionIds = sections.map((s) => s.id);
 
@@ -20,6 +26,7 @@ export default function Home() {
   return (
     <ActiveSectionProvider ids={sectionIds}>
       <Editor>
+        <JsonLd data={homeJsonLd} />
         <Hero />
         <WorkSection />
         <PrinciplesBand />
