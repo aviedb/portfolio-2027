@@ -148,7 +148,7 @@ export const hero = {
     [
       "As a software engineer, I build ",
       { text: "[responsive, performant, user-friendly]", tone: "mark" },
-      " apps for mobile, desktop and the web. And what I learn building them goes straight back into my lecture.",
+      " apps for mobile, desktop and the web. And what I learn building them goes straight back into my lectures.",
     ] satisfies Rich,
 };
 
@@ -269,9 +269,9 @@ export const work: Project[] = [
     kind: "Web platform",
     status: "PWA",
     summary:
-      "Learning Management System for the System and Information Technology Program, Faculty of Engineering, UM Kendari.",
+      "Learning Management System for the Information Systems and Technology Program, Faculty of Engineering, UM Kendari.",
     description:
-      "Stidio is a Learning Management System (LMS) designed for the System and Information Technology Program at the Faculty of Engineering, UM Kendari. It provides a centralized platform for students and faculty to access course materials, submit assignments, and track academic progress.",
+      "Stidio is a Learning Management System (LMS) designed for the Information Systems and Technology Program at the Faculty of Engineering, UM Kendari. It provides a centralized platform for students and faculty to access course materials, submit assignments, and track academic progress.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Neon", "Vercel"],
     link: { label: "https://stidio.vercel.app/", href: "https://stidio.vercel.app/" },
     screenshot: {
@@ -326,10 +326,11 @@ export const work: Project[] = [
     name: "RouteSegmentation Algorithm",
     kind: "Algorithm",
     // status: "ICITEE 2024",
-    summary: "An algorithm that identifies the perimeter area surrounding a travel path. proven to be faster than RouteBoxer (Google Maps's implementation).",
+    summary:
+      "An algorithm that identifies the area around a travel route. In our experiments, it ran significantly faster than RouteBoxer, Google's open-source utility library.",
     description:
-      "RouteSegmentation is an algorithm that identifies the perimeter area surrounding a travel path. It has been proven to be faster than RouteBoxer, the algorithm used in Google Maps, while maintaining consistent performance across different perimeter distance values.",
-    stack: ["Dijkstra", "Douglas-Peucker", "Android", "Java"],
+      "RouteSegmentation identifies the perimeter area around a travel route. In our experiments, it ran significantly faster than RouteBoxer, Google's open-source utility library for the Maps API, and its performance stayed relatively consistent across perimeter distances. A later optimization with Douglas-Peucker cut the number of route points by 96.84% on average.",
+    stack: ["Douglas-Peucker", "Android", "Java"],
       link: {
       label: "GitHub - Public-RouteSegmentation",
       href: "https://github.com/aviedb/Public-RouteSegmentation",
@@ -380,7 +381,8 @@ export const work: Project[] = [
     id: "mykedai",
     name: "myKedai",
     kind: "Mobile app",
-    summary: "A mobile app that facilitates sales for Telin Malaysia's internal departments.",
+    summary:
+      "Telin Malaysia's app for selling prepaid reloads and paying bills, with 100K+ downloads on Google Play.",
     stack: ["React Native", "JavaScript"],
     link: { label: "Google Play Store", href: "https://play.google.com/store/apps/details?id=hash.myriatek.telinmy.dealer" },
     screenshot: {
@@ -405,7 +407,8 @@ export const work: Project[] = [
     id: "jobhere",
     name: "Jobhere",
     kind: "Progressive web app",
-    summary: "A freelance job platform connecting freelancers and employers.",
+    summary:
+      "My undergraduate thesis project: a PWA that connects small businesses with part-time workers.",
     stack: ["Next.js", "Next-pwa", "TypeScript", "Firebase", "Vercel", "Tailwind CSS"],
     link: { label: "jobhere.vercel.app", href: "https://jobhere.vercel.app" },
     art: "phone",
@@ -607,8 +610,8 @@ export const publications: Publication[] = [
       "Pengembangan Aplikasi Pencarian dan Penawaran Kerja Paruh Waktu untuk Usaha Mikro, Kecil, dan Menengah (UMKM) berbasis Progressive Web App (Studi Kasus Kota Malang)",
     authors: "MA Bachmid, MT Ananta, KC Brata",
     venue:
-      "Jurnal Pengembangan dan Teknologi Informasi dan Ilmu Komputer (J-PTIIK)",
-    year: "2023",
+      "Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK)",
+    year: "2022",
     abstract:
       "UMKM di Kota Malang seringkali mempekerjakan karyawan dengan kontrak paruh waktu, terutama karena kesulitan mendapatkan permodalan dan adanya banyak mahasiswa yang siap bekerja paruh waktu. Bagi mahasiswa, bekerja paruh waktu merupakan cara untuk mendapatkan pengalaman kerja serta uang jajan tambahan. Namun, sejauh ini proses rekrutmen karyawan UMKM masih mengandalkan forum pada sosial media seperti Facebook dan seringkali mengalami kesulitan karena keterbatasan pada forum lowongan kerja tersebut, seperti relevansi yang kurang baik, tidak adanya template pada posting lowongan, dan jarangnya pembaharuan informasi. Untuk mengatasi masalah tersebut, peneliti mengembangkan sebuah aplikasi pencarian dan penawaran kerja paruh waktu bernama Jobhere yang dikembangkan dengan teknologi progressive web app. Aplikasi Jobhere dikembangkan dengan metodologi SDLC waterfall. Penggunaan metodologi waterfall dikarenakan kebutuhan fungsional sistem sudah terdefinisikan diawal pengembangan dan tidak diperlukan iterasi dan perubahan kebutuhan.",
     link: "https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/11968",
@@ -671,15 +674,47 @@ export const about = {
 /* Experience                                                          */
 /* ------------------------------------------------------------------ */
 
+export type ExperienceEntry = {
+  period: string;
+  role: string;
+  org: string;
+  /** Optional: one sentence on what the work was. */
+  summary?: string;
+};
+
 export const experience = {
   eyebrow: "§ 03 / experience",
   items: [
-    { period: "2026 — present", role: "Lecturer", org: "Faculty of Engineering, UM Kendari - Indonesia" },
+    {
+      period: "2026 — present",
+      role: "Lecturer",
+      org: "Faculty of Engineering, UM Kendari - Indonesia",
+      summary:
+        "Teach programming, mobile development, databases and UI/UX design, supervise and examine theses, and built Stidio, the study program's LMS.",
+    },
     { period: "2020 — present", role: "Software engineer", org: "Independent - Remote, Indonesia" },
-    { period: "2023 — 2026", role: "Software Engineer", org: "Ginap Consulting - Remote, Nigeria" },
-    { period: "2020 — 2021", role: "Software Engineer", org: "Eftax Co., Ltd - Remote, Japan" },
-    { period: "2018 — 2019", role: "Software Engineer", org: "Hash Rekayasa Teknologi - Malang, Indonesia" },
-  ],
+    {
+      period: "2023 — 2026",
+      role: "Software Engineer",
+      org: "Ginap Consulting - Remote, Nigeria",
+      summary:
+        "Handled the front end of LA-Reflect (with Kyoto University), Urban Echo, Creator Advance and Go Coco AI in a small remote team.",
+    },
+    {
+      period: "2020 — 2021",
+      role: "Software Engineer",
+      org: "Eftax Co., Ltd - Remote, Japan",
+      summary:
+        "Handled the front end of Jobwher, a platform for finding remote freelance work and managing its projects.",
+    },
+    {
+      period: "2018 — 2019",
+      role: "Software Engineer",
+      org: "Hash Rekayasa Teknologi - Malang, Indonesia",
+      summary:
+        "Developed myKedai for Telin Malaysia, now past 100,000 downloads, and the Blanja.com PWA for Telin Taiwan and Telin Hong Kong.",
+    },
+  ] satisfies ExperienceEntry[],
 };
 
 /* ------------------------------------------------------------------ */
@@ -703,7 +738,7 @@ export const education = {
       schoolName: "Universitas Brawijaya",
       subHeader: "Master's Degree in Computer Science",
       duration: "2023 - 2024",
-      desc: "Specialized in optimizing mobile application performance. Part of Mobile, Game, and Media (MGM) Laboratory. Wrote 12 publications.",
+      desc: "GPA 3.93 (Cumlaude), Best Graduate of the Faculty of Computer Science. Wrote 11 peer-reviewed international publications and won a Best Paper Award. Member of the Mobile, Game, and Media (MGM) Laboratory.",
       descBullets: [],
     },
     {
@@ -783,13 +818,13 @@ export const toolbox = {
     { kind: "lang", name: "Swift" },
     { kind: "lang", name: "Java" },
     { kind: "lang", name: "Kotlin" },
-    // { kind: "lang", name: "JavaScript" },
+    { kind: "lang", name: "JavaScript" },
     { kind: "lang", name: "Python" },
     { kind: "lang", name: "TypeScript" },
     { kind: "lang", name: "R" },
-    // { kind: "ui", name: "SwiftUI" },
-    // { kind: "ui", name: "React.js" },
+    { kind: "web", name: "React.js" },
     { kind: "web", name: "Next.js" },
+    { kind: "mobile", name: "SwiftUI" },
     { kind: "mobile", name: "Android" },
     { kind: "mobile", name: "Flutter" },
     { kind: "mobile", name: "React Native" },
